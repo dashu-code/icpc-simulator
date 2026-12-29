@@ -1,0 +1,12 @@
+node_modules/
+/outputs/
+/src/regional/check/data.js
+/src/regional/check/*.png
+/src/regional/check/*.webm
+/src/regional/check/*.exe
+/src/regional/check/*.c
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

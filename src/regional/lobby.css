@@ -1,0 +1,1565 @@
+/* Campus check-in and tickets share the paper, ink and pixel palette of the arena. */
+#gate {
+  --barH: clamp(64px, 8.4vh, 82px);
+  --navy: #24334b;
+  --rim: #d5d8d8;
+  min-height: 100dvh;
+  color: var(--navy);
+  font-size: 15px;
+}
+#gate button {
+  color: inherit;
+}
+.gatewrap {
+  width: min(1176px, 94%);
+  margin-inline: auto;
+}
+.gatebar {
+  border-bottom: 2px solid var(--navy);
+  background: var(--paper);
+}
+.gatebar .gatewrap,
+.gateBrand,
+.gateTitle,
+.gateTitle > div,
+.welcomeLine,
+.namePair,
+.idButtons,
+.passDots,
+.lobbyTop,
+#journeyModes,
+#campusHome,
+#passportEdit,
+#welcomeMark,
+.routeLine,
+.beforeMatch,
+#entryLine,
+.trailEnd,
+#quickTabs,
+#tripHead,
+#cityPair,
+#tripBottom,
+.stageReport {
+  display: flex;
+  align-items: center;
+}
+.gatebar .gatewrap,
+.lobbyTop,
+.gateTitle,
+#entryLine,
+.trailEnd,
+.routeLine,
+#tripHead,
+#cityPair,
+#tripBottom,
+.stageReport {
+  justify-content: space-between;
+}
+.gatebar .gatewrap {
+  height: var(--barH);
+}
+.gateBrand {
+  gap: 12px;
+  font-size: clamp(23px, 2vw, 31px);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+.gateBrand b {
+  font: 950 1.1em Arial;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1px;
+}
+.gateBrand img {
+  width: clamp(39px, 5.8vh, 55px);
+}
+#welcomeMark {
+  gap: 9px;
+  font-weight: 650;
+  color: #4c6473;
+}
+#welcomeMark i {
+  width: 10px;
+  height: 10px;
+  background: #4cbb8c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #d8f2e6;
+}
+#passportEdit {
+  gap: 11px;
+  max-width: 51%;
+  padding: 5px 6px;
+  border-radius: 8px;
+  text-align: left;
+}
+#passportEdit img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--navy);
+  background: var(--yellow);
+}
+#passportEdit span {
+  min-width: 0;
+}
+#passportEdit span > * {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#passportEdit small {
+  font-size: 12px;
+  color: #596b7b;
+  font-weight: 500;
+}
+#passportEdit svg {
+  width: 15px;
+  color: #5f6d83;
+}
+#passportEdit:not(:disabled):hover {
+  background: #fff1bc;
+}
+#passportEdit:disabled {
+  opacity: 1;
+}
+.gateBody {
+  min-height: calc(100dvh - var(--barH) - 2px);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(19px, 3vh, 44px) clamp(24px, 4.6vh, 58px);
+}
+.gateCard {
+  background: var(--paper);
+  border: 2px solid var(--navy);
+  border-radius: 17px;
+  box-shadow: 0 4px var(--navy);
+  min-width: 0;
+}
+#registration {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: stretch;
+  position: relative;
+  max-width: 1110px;
+  width: 100%;
+  margin-inline: auto;
+}
+.campusPrint {
+  border-radius: 14px 0 0 14px;
+  overflow: hidden;
+  border-right: 2px solid var(--navy);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--navy);
+}
+#firstArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 78%;
+  min-height: 0;
+  flex: 1;
+}
+.welcomeLine {
+  padding: 20px 24px;
+  background: var(--navy);
+  gap: 17px;
+  color: #fff9e9;
+  border-top: 2px solid var(--navy);
+}
+.welcomeLine img {
+  width: 41px;
+}
+.welcomeLine b,
+.welcomeLine span {
+  display: block;
+}
+.welcomeLine b {
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.03em;
+}
+.welcomeLine span {
+  font-size: 14px;
+  color: #d4dfe9;
+  margin-top: 4px;
+}
+#registrationForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 4.3vw, 54px) clamp(24px, 3.4vw, 45px);
+  min-width: 0;
+}
+.gateTitle h1 {
+  font-size: clamp(28px, 2.4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.passDots {
+  gap: 6px;
+}
+.passDots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #ff6859;
+  border: 1.6px solid var(--navy);
+}
+.passDots i:nth-child(2) {
+  background: var(--yellow);
+}
+.passDots i:nth-child(3) {
+  background: #65a7f4;
+}
+#registerIntro {
+  margin-top: 11px;
+  font-size: 15px;
+  color: #57677d;
+}
+.enrollFields {
+  margin: clamp(24px, 4.6vh, 46px) 0 30px;
+}
+.enrollFields label {
+  font-weight: 750;
+  display: block;
+  margin-bottom: 8px;
+}
+#gate input,
+#gate select {
+  appearance: auto;
+  min-width: 0;
+  max-width: 100%;
+  background: #fff;
+  border: 1.5px solid #a7b0bc;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 15px;
+  outline-offset: 1px;
+  color: var(--navy);
+}
+#gate input:focus,
+#gate select:focus-visible {
+  outline: 2px solid #447fd5;
+}
+#gate input {
+  width: 100%;
+  height: 46px;
+}
+#gate input::placeholder {
+  color: #7c8798;
+  font-size: 14px;
+}
+.namePair {
+  margin-top: 20px;
+  gap: 16px;
+}
+.namePair > div {
+  flex: 1;
+  min-width: 0;
+}
+.campusField {
+  position: relative;
+  z-index: 3;
+}
+#schoolChoices {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  border: 1.5px solid var(--navy);
+  border-radius: 9px;
+  box-shadow:
+    0 3px 0 var(--navy),
+    0 8px 22px #18264322;
+  background: var(--paper);
+  max-height: min(27vh, 230px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#schoolChoices > div {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+}
+#schoolChoices > div:not(:last-child) {
+  border-bottom: 1px solid #dfe3e4;
+}
+#schoolChoices > div:hover,
+#schoolChoices > div[aria-selected='true'] {
+  background: #ffefad;
+}
+#schoolChoices b {
+  font-weight: 600;
+  font-size: 14px;
+}
+#schoolChoices small {
+  color: #5e6f84;
+  flex: none;
+}
+.idButtons {
+  gap: 13px;
+}
+.idButtons .btn {
+  min-height: 49px;
+  font-size: 17px;
+}
+#register {
+  flex: 1;
+  gap: 12px;
+}
+.gateFootnote {
+  color: #657387;
+  font-size: 13px;
+  margin-top: 18px;
+  text-align: center;
+}
+#gate .yellow:hover {
+  background: #ffdc73;
+}
+#lobby {
+  width: 100%;
+  align-self: center;
+  min-width: 0;
+}
+.lobbyTop {
+  margin-bottom: 18px;
+  gap: 16px;
+}
+#journeyModes {
+  border: 2px solid var(--navy);
+  border-radius: 11px;
+  box-shadow: 0 2px var(--navy);
+  background: var(--paper);
+  overflow: hidden;
+}
+#journeyModes button {
+  min-height: 46px;
+  padding: 6px 25px;
+  gap: 9px;
+  font-size: 17px;
+}
+#journeyModes button + button {
+  border-left: 2px solid var(--navy);
+}
+#journeyModes button[aria-pressed='true'] {
+  background: var(--yellow);
+}
+#journeyModes button:hover:not([aria-pressed='true']) {
+  background: #ffefc8;
+}
+#campusHome {
+  gap: 6px;
+  color: #596978;
+  font-size: 14px;
+  font-weight: 600;
+}
+#campusHome svg {
+  width: 17px;
+  color: #208763;
+}
+.hubGrid {
+  display: grid;
+  grid-template-columns: minmax(318px, 0.77fr) minmax(0, 1.23fr);
+  gap: 22px;
+  --photo: clamp(197px, 29vh, 292px);
+}
+#routeCard {
+  padding: 22px 24px;
+  display: grid;
+  min-height: 0;
+}
+#careerCard,
+#practiceCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.gateTitle h2 {
+  font-size: 23px;
+  line-height: 1.35;
+}
+#stageCount,
+#formatPill {
+  font-size: 13px;
+  line-height: 1.65;
+  background: #e1f3e9;
+  color: #1f7355;
+  padding: 3px 10px;
+  font-weight: 700;
+  border-radius: 7px;
+  flex: none;
+}
+#formatPill {
+  background: #e3edf9;
+  color: #315a8c;
+}
+#raceMeta,
+.gateNote,
+.trailEnd,
+#lobbyHelp {
+  font-size: 13px;
+  color: #586c81;
+}
+.gateNote,
+#raceMeta {
+  margin-top: 6px;
+}
+.trailEnd {
+  border-top: 1px dashed #cad1d3;
+  padding-top: 13px;
+}
+.trailEnd button {
+  font-weight: 600;
+  font-size: 13px;
+}
+.trailEnd button:hover,
+#browseAll:hover {
+  color: #1f6fae !important;
+}
+.trailEnd svg {
+  width: 16px;
+}
+#earned {
+  color: #157857;
+  font-weight: 700;
+}
+#racePath {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+  padding-block: 11px;
+  position: relative;
+  gap: 7px;
+}
+#racePath:before {
+  position: absolute;
+  content: '';
+  left: 31px;
+  top: 10%;
+  bottom: 10%;
+  border-left: 3px dotted #b4bfca;
+}
+#racePath button,
+#practiceList button {
+  position: relative;
+  text-align: left;
+  border: 1.6px solid transparent;
+  border-radius: 11px;
+  gap: 14px;
+  justify-content: start;
+  padding: 11px 12px;
+  flex: auto;
+  max-height: 88px;
+  white-space: normal;
+}
+#racePath .stopNum {
+  background: #ecf1f7;
+  border: 1.7px solid #adbac9;
+  color: #64768b;
+  width: 37px;
+  line-height: 33px;
+  border-radius: 10px;
+  text-align: center;
+  font: 700 16px/33px var(--mono);
+  flex: none;
+}
+#racePath .done .stopNum {
+  background: #9ae0b9;
+  color: #135735;
+  border-color: #22654b;
+}
+#racePath .now .stopNum {
+  background: var(--yellow);
+  color: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 2px var(--navy);
+}
+#racePath b,
+#practiceList b {
+  font-size: 16px;
+  display: block;
+}
+#racePath small,
+#practiceList small,
+.entryEdit small,
+.routeLine small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #657389;
+  margin-top: 2px;
+}
+#racePath em,
+#practiceList em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 12px;
+  color: #63748b;
+  white-space: nowrap;
+}
+#racePath .later b {
+  color: #526073;
+}
+#racePath .now em,
+#racePath .done em {
+  color: #196d53;
+}
+#racePath button[aria-pressed='true'],
+#practiceList button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: #fff1b8;
+  box-shadow: 0 2px 0 var(--navy);
+}
+#racePath button:hover:not([aria-pressed='true']),
+#practiceList button:hover:not([aria-pressed='true']) {
+  background: #f4f0e1;
+}
+#browseAll {
+  color: #416497 !important;
+  font-size: 14px;
+  gap: 3px;
+}
+#browseAll svg {
+  width: 15px;
+}
+#practiceCard #quickFind {
+  margin-top: 16px;
+  height: 40px;
+}
+#quickTabs {
+  gap: 8px;
+  margin-block: 11px;
+}
+#quickTabs button,
+#vehicles button {
+  font-size: 13px;
+  background: #ecf0f4;
+  border-radius: 6px;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+}
+#quickTabs button[aria-pressed='true'],
+#vehicles button[aria-pressed='true'] {
+  color: #fffdf1;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+#practiceList {
+  contain: size;
+  height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 230px;
+  padding: 1px 6px 4px 1px;
+}
+#practiceList button {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 11px;
+}
+#practiceList b {
+  font-size: 15px;
+}
+#practiceList small {
+  font-size: 12px;
+}
+#practiceList em {
+  font-weight: 600;
+}
+.noMatches {
+  color: #627188;
+  font-size: 14px;
+  padding: 24px 8px;
+  text-align: center;
+}
+#checkin {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#ticketTop {
+  padding: 17px 23px 15px;
+}
+#ticketTop .gateTitle {
+  gap: 8px;
+}
+#ticketTop .gateTitle > div {
+  gap: 13px;
+  min-width: 0;
+}
+#ticketTop h2 {
+  overflow-wrap: anywhere;
+}
+#ticketTop #roundOptions {
+  font-size: 14px;
+  font-weight: 600;
+  background: #fff7da;
+  border-color: #d0b664;
+  padding: 6px 9px;
+  max-width: 45%;
+}
+#routeArt {
+  position: relative;
+  height: var(--photo);
+  flex: auto;
+  min-height: 0;
+  background: #9cd5f4;
+  border-block: 2px solid var(--navy);
+}
+#ridePreview {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center 65%;
+}
+#ridePreview[data-type='walk'] {
+  object-position: center 87%;
+}
+#ridePreview[data-type='air'] {
+  object-position: center 32%;
+}
+#tripTag,
+#travelBadge {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  background: #26354adb;
+  padding: 5px 11px;
+  color: #ffffed;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#ticketDetails {
+  padding: 0 22px 20px;
+}
+.routeLine {
+  padding: 14px 0;
+  gap: 10px;
+}
+.routeLine strong {
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.routeLine small {
+  margin-top: 1px;
+}
+#vehicles {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+#vehicles button:hover,
+#quickTabs button:hover {
+  border-color: #6e7c91;
+}
+.beforeMatch {
+  gap: 11px;
+  padding-bottom: 17px;
+}
+.entryEdit {
+  background: #f5f5ef;
+  border: 1.5px solid #c3cbd0;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 9px;
+  justify-content: start;
+}
+.entryEdit:hover {
+  border-color: var(--navy);
+  background: #fff6d6;
+}
+.entryEdit > span:not(#lobbyFaces) {
+  min-width: 0;
+}
+.entryEdit > svg:last-child {
+  margin-left: auto;
+  width: 15px;
+  color: #62738c;
+}
+.entryEdit > svg:first-child {
+  width: 27px;
+  height: 27px;
+  color: #406989;
+  margin: 0 4px;
+}
+.entryEdit small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  margin-top: 1px;
+}
+.entryEdit b {
+  font-size: 15px;
+}
+#lobbyFaces {
+  display: flex;
+  align-items: center;
+  padding-left: 1px;
+}
+#lobbyFaces img {
+  display: block;
+  border-radius: 6px;
+  width: 29px;
+  height: 29px;
+  border: 1.5px solid var(--navy);
+}
+#lobbyFaces img + img {
+  margin-left: -13px;
+}
+#lobbyFaces img.actor1 {
+  position: relative;
+  z-index: 1;
+  background: #ffd457;
+}
+#entryLine {
+  border-top: 1px dashed #c4cbd0;
+  gap: 15px;
+  padding-top: 17px;
+}
+#entrySetup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#beginNote {
+  font-size: 13px;
+  color: #58677b;
+}
+#beginFrom {
+  padding: 7px 8px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+}
+#depart {
+  min-width: 185px;
+  min-height: 46px;
+  font-size: 16px;
+}
+#depart:disabled {
+  background: #e6ebed;
+  box-shadow: 0 2px #708092;
+  border-color: #7e8b99;
+  opacity: 1;
+  color: #68788e;
+}
+#lobbyHelp {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+#lobbyHelp span:last-child {
+  flex: none;
+}
+#travelPage {
+  max-width: 960px;
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+}
+#tripHead {
+  background: #fff9e1;
+  padding: 16px 23px;
+  gap: 12px;
+}
+#tripHead button {
+  gap: 3px;
+  font-size: 14px;
+}
+#tripHead button:hover {
+  color: #3072a9;
+}
+#tripName {
+  font-size: 18px;
+  font-weight: 750;
+  text-align: center;
+}
+#rideScene {
+  position: relative;
+  border-block: 2px solid var(--navy);
+}
+#ride {
+  width: 100%;
+}
+#journeyTicket {
+  padding: 21px 30px 26px;
+}
+#cityPair {
+  gap: 20px;
+}
+#cityPair > b {
+  font-size: clamp(20px, 2vw, 26px);
+  max-width: 31%;
+  overflow-wrap: anywhere;
+}
+#cityPair > div {
+  flex: 1;
+  text-align: center;
+}
+#rideType {
+  font-size: 14px;
+  color: #50617d;
+  font-weight: 650;
+}
+.dotted {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #ced5d8 0 7px, transparent 7px 12px);
+  position: relative;
+  margin: 8px 0 9px;
+}
+.dotted #dotProgress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 5px;
+  border-radius: 6px;
+  background: #46a486;
+}
+#movingPin {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 2px solid var(--navy);
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#legLabels {
+  display: flex;
+  justify-content: space-between;
+  margin: 11px 0 20px;
+  color: #7b8795;
+  font-size: 13px;
+}
+#legLabels .on {
+  color: var(--navy);
+  font-weight: 750;
+}
+#legLabels .past {
+  color: #228363;
+}
+#tripBottom {
+  border-top: 1.5px dashed #c7cfd3;
+  padding-top: 20px;
+  gap: 14px;
+}
+#tripBottom h3 {
+  font-size: 17px;
+}
+#tripBottom p {
+  font-size: 14px;
+  color: #627187;
+  margin-top: 5px;
+}
+#tripBottom button {
+  min-width: 156px;
+  font-size: 16px;
+}
+.stageReport {
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e5e1;
+}
+.stageReport span {
+  color: #527262;
+  text-align: right;
+}
+#backLobby {
+  gap: 1px;
+  border-radius: 8px;
+}
+#backLobby:hover {
+  background: #fff0b1;
+}
+#backLobby svg {
+  width: 16px;
+}
+#badgeSchool {
+  font-size: 12px;
+  color: #626b7b;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 11em;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+#identity > div:not(.ticket) {
+  min-width: 0;
+}
+#returnLobby {
+  font-weight: 700;
+  color: #375f90;
+}
+@media (min-width: 1001px) and (max-height: 850px) {
+  .gateBody {
+    padding-block: 17px 24px;
+  }
+  .hubGrid {
+    --photo: clamp(157px, 26vh, 218px);
+    gap: 17px;
+  }
+  #ticketTop {
+    padding: 14px 19px 11px;
+  }
+  #ticketDetails {
+    padding: 0 18px 16px;
+  }
+  .routeLine {
+    padding: 10px 0;
+  }
+  .beforeMatch {
+    padding-bottom: 13px;
+  }
+  #entryLine {
+    padding-top: 13px;
+  }
+  #routeCard {
+    padding: 17px 19px;
+  }
+  #racePath button {
+    padding-block: 7px;
+  }
+  #journeyModes button {
+    min-height: 40px;
+    font-size: 16px;
+  }
+  #lobbyHelp {
+    margin-top: 14px;
+  }
+  .lobbyTop {
+    margin-bottom: 14px;
+  }
+  #travelPage {
+    max-width: min(960px, 114vh);
+  }
+  #journeyTicket {
+    padding: 16px 27px 21px;
+  }
+}
+@media (max-width: 1100px) {
+  #routeCard {
+    padding-inline: 16px;
+  }
+  .hubGrid {
+    gap: 15px;
+  }
+  #racePath button {
+    gap: 9px;
+  }
+  #racePath em {
+    font-size: 11px;
+  }
+  .entryEdit {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  #ticketDetails {
+    padding-inline: 15px;
+  }
+  #entrySetup {
+    flex-direction: column;
+    align-items: start;
+    gap: 3px;
+  }
+  #depart {
+    min-width: 146px;
+  }
+  .gatewrap {
+    width: 95%;
+  }
+  .gateTitle h2 {
+    font-size: 21px;
+  }
+  #ticketTop {
+    padding-inline: 17px;
+  }
+  .welcomeLine {
+    padding: 18px;
+  }
+  .welcomeLine b {
+    font-size: 19px;
+  }
+  #registrationForm {
+    padding: 35px 26px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  #registration {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hubGrid {
+    grid-template-columns: 0.87fr 1.13fr;
+    --photo: 195px;
+  }
+  #routeCard {
+    padding-inline: 12px;
+  }
+  #racePath b {
+    font-size: 15px;
+  }
+  #ticketDetails {
+    padding-inline: 13px;
+  }
+  #lobbyFaces,
+  .entryEdit > svg:first-child {
+    display: none;
+  }
+  #ticketTop .gateTitle > div {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #ticketTop {
+    padding: 12px 13px;
+  }
+  .routeLine strong {
+    font-size: 16px;
+  }
+  .routeLine small {
+    font-size: 12px;
+  }
+  #vehicles {
+    flex-wrap: wrap;
+    max-width: 96px;
+    justify-content: flex-end;
+  }
+  #vehicles button {
+    padding: 5px 8px;
+  }
+  #lobbyHelp {
+    font-size: 12px;
+  }
+  .gateTitle h2 {
+    font-size: 19px;
+  }
+  .gateNote {
+    font-size: 12px;
+  }
+  #racePath button {
+    padding-inline: 8px;
+  }
+  #racePath:before {
+    left: 26px;
+  }
+  #lobbyFaces img {
+    width: 24px;
+    height: 24px;
+  }
+  .entryEdit small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  #gate {
+    --barH: 60px;
+  }
+  .gateBrand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .gateBrand img {
+    width: 34px;
+  }
+  .gatewrap {
+    width: min(94%, 530px);
+  }
+  #welcomeMark {
+    font-size: 13px;
+  }
+  .gateBody {
+    display: block;
+    min-height: auto;
+    padding: 17px 0 25px;
+  }
+  #registration {
+    grid-template-columns: 1fr;
+  }
+  .campusPrint {
+    border: 0;
+    border-radius: 14px 14px 0 0;
+  }
+  #firstArt {
+    height: auto;
+    flex: none;
+    aspect-ratio: 2.05;
+    object-fit: cover;
+    object-position: 50% 87%;
+  }
+  .welcomeLine {
+    padding: 11px 15px;
+    gap: 10px;
+  }
+  .welcomeLine img {
+    width: 26px;
+  }
+  .welcomeLine b {
+    font-size: 16px;
+  }
+  .welcomeLine span {
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  #registrationForm {
+    padding: 23px 20px 20px;
+  }
+  .gateTitle h1 {
+    font-size: 25px;
+  }
+  #registerIntro {
+    font-size: 14px;
+    margin-top: 7px;
+  }
+  .enrollFields {
+    margin: 19px 0 21px;
+  }
+  .namePair {
+    margin-top: 15px;
+    gap: 12px;
+  }
+  .enrollFields label {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  #gate input {
+    height: 42px;
+    font-size: 16px;
+  }
+  #gate input::placeholder {
+    font-size: 13px;
+  }
+  .idButtons .btn {
+    min-height: 43px;
+    font-size: 15px;
+  }
+  .gateFootnote {
+    font-size: 12px;
+    margin-top: 15px;
+  }
+  .passDots i {
+    width: 9px;
+    height: 9px;
+  }
+  #schoolChoices {
+    max-height: 165px;
+  }
+  #passportEdit {
+    gap: 6px;
+    max-width: 46%;
+    padding: 0;
+  }
+  #passportEdit img {
+    width: 32px;
+    height: 32px;
+  }
+  #passportEdit b {
+    font-size: 13px;
+  }
+  #passportEdit small {
+    font-size: 11px;
+  }
+  #passportEdit svg {
+    display: none;
+  }
+  #journeyModes {
+    flex: 1;
+  }
+  #journeyModes button {
+    font-size: 15px;
+    gap: 6px;
+    padding: 6px 10px;
+    flex: 1;
+    min-height: 38px;
+  }
+  .lobbyTop {
+    margin-bottom: 13px;
+  }
+  #campusHome {
+    display: none;
+  }
+  .hubGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    --photo: clamp(136px, 40vw, 209px);
+  }
+  #routeCard {
+    padding: 13px;
+  }
+  .gateCard {
+    border-radius: 14px;
+    box-shadow: 0 3px var(--navy);
+  }
+  .gateTitle h2 {
+    font-size: 18px;
+  }
+  .gateNote {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  #stageCount,
+  #formatPill {
+    font-size: 11px;
+    padding: 2px 7px;
+  }
+  #racePath {
+    padding: 11px 0 9px;
+    flex-direction: row;
+    gap: 3px;
+  }
+  #racePath button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    text-align: center;
+    padding: 7px 2px;
+    gap: 6px;
+    border-radius: 8px;
+    max-height: none;
+  }
+  #racePath .stopNum {
+    width: 28px;
+    line-height: 24px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+  #racePath:before,
+  #racePath small,
+  #racePath em {
+    display: none;
+  }
+  #racePath b {
+    font-size: 12px;
+    line-height: 1.3;
+    max-width: 4.2em;
+    text-wrap: balance;
+    word-break: break-all;
+  }
+  #racePath b .longStage {
+    display: none;
+  }
+  .trailEnd {
+    font-size: 12px;
+    padding-top: 8px;
+  }
+  .trailEnd button {
+    font-size: 12px;
+  }
+  #ticketTop {
+    padding: 11px 13px;
+  }
+  #ticketTop .gateTitle > div {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #raceMeta {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  #routeArt {
+    min-height: 139px;
+  }
+  #tripTag,
+  #travelBadge {
+    font-size: 11px;
+    padding: 3px 7px;
+    top: 7px;
+    left: 8px;
+  }
+  #ticketDetails {
+    padding: 0 11px 14px;
+  }
+  .routeLine {
+    padding: 9px 0;
+  }
+  .routeLine strong {
+    font-size: 15px;
+  }
+  .routeLine small {
+    font-size: 11px;
+  }
+  .beforeMatch {
+    gap: 7px;
+    padding-bottom: 11px;
+  }
+  .entryEdit {
+    padding: 9px 7px;
+    gap: 4px;
+  }
+  .entryEdit b {
+    font-size: 13px;
+  }
+  .entryEdit small {
+    font-size: 11px;
+  }
+  .entryEdit > svg:first-child,
+  #lobbyFaces {
+    display: none;
+  }
+  .entryEdit > svg:last-child {
+    width: 12px;
+  }
+  #entryLine {
+    padding-top: 10px;
+    gap: 7px;
+  }
+  #entrySetup {
+    font-size: 12px;
+  }
+  #beginFrom {
+    font-size: 12px !important;
+    padding: 5px !important;
+  }
+  #beginNote {
+    font-size: 11px;
+  }
+  #depart {
+    min-width: 0;
+    padding: 7px 12px;
+    min-height: 40px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  #depart svg {
+    width: 15px;
+  }
+  #vehicles {
+    gap: 3px;
+    flex-direction: column;
+  }
+  #vehicles button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  #lobbyHelp {
+    display: block;
+    font-size: 12px;
+    margin: 15px 2px 0;
+  }
+  #lobbyHelp span {
+    display: block;
+  }
+  #practiceList {
+    min-height: 195px;
+    max-height: 240px;
+  }
+  #practiceList button {
+    padding: 6px 8px;
+    margin-bottom: 4px;
+  }
+  #practiceCard #quickFind {
+    margin-top: 10px;
+    height: 38px;
+  }
+  #quickTabs {
+    margin-block: 8px;
+  }
+  #quickTabs button {
+    padding: 4px 10px;
+  }
+  #ticketTop #roundOptions {
+    font-size: 12px;
+    padding: 5px;
+    max-width: 42%;
+  }
+  #tripHead {
+    padding: 13px 11px;
+  }
+  #tripHead .passDots {
+    display: none;
+  }
+  #tripHead button {
+    font-size: 12px;
+  }
+  #tripName {
+    font-size: 14px;
+    text-align: right;
+  }
+  #journeyTicket {
+    padding: 15px;
+  }
+  #cityPair {
+    gap: 13px;
+  }
+  #cityPair > b {
+    font-size: 16px;
+  }
+  #rideType {
+    font-size: 11px;
+  }
+  #legLabels {
+    font-size: 11px;
+    gap: 5px;
+    margin: 7px 0 13px;
+  }
+  #tripBottom {
+    align-items: stretch;
+    flex-direction: column;
+    padding-top: 13px;
+  }
+  #tripBottom h3 {
+    font-size: 16px;
+  }
+  #tripBottom p {
+    font-size: 12px;
+  }
+  #tripBottom button {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  #gate[data-page='trip'] .gateBody {
+    padding-top: clamp(20px, 10vh, 130px);
+  }
+  #backLobby svg {
+    width: 11px;
+  }
+  #badgeSchool {
+    font-size: 11px;
+    max-width: 110px;
+  }
+  #returnLobby {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  #registrationForm {
+    padding: 18px 15px 17px;
+  }
+  .gateBrand {
+    font-size: 18px;
+  }
+  .welcomeLine {
+    padding-inline: 11px;
+  }
+  .welcomeLine span {
+    font-size: 11px;
+  }
+  .entryEdit small {
+    font-size: 10px;
+  }
+  .entryEdit > svg:last-child {
+    display: none;
+  }
+  #routeCard {
+    padding-inline: 10px;
+  }
+  #racePath b {
+    font-size: 11px;
+  }
+  #raceMeta {
+    letter-spacing: -0.2px;
+  }
+  #tripHead {
+    gap: 3px;
+  }
+  #beginFrom {
+    font-size: 11px !important;
+  }
+  #depart {
+    padding-inline: 9px;
+  }
+  #badgeSchool {
+    max-width: 94px;
+  }
+}
+
+#practiceCard > .gateNote {
+  margin-top: 10px;
+}
+#ticketTop .gateTitle > div {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+#ticketTop h2,
+#raceMeta,
+#legStatus,
+#seatInfo,
+#tripName,
+#campusHome span {
+  overflow-wrap: anywhere;
+}
+#passportEdit span > * {
+  white-space: nowrap;
+}
+#campusHome {
+  min-width: 0;
+}
+#campusHome span {
+  max-width: 24em;
+}
+#tripHead button,
+#tripBottom button {
+  flex-shrink: 0;
+}
+#tripBottom > div {
+  min-width: 0;
+}
+#cityPair > div {
+  min-width: 76px;
+}
+#tripName {
+  flex: 1;
+}
+#myStats .seasonGoal {
+  color: #206e55;
+  font-weight: 700;
+}
+#lobbyHelp span:first-child {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  #practiceCard {
+    height: 100%;
+  }
+  #practiceList {
+    min-height: 195px;
+  }
+  #practiceList button {
+    min-height: 58px;
+  }
+  #entrySetup {
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  #ticketTop .gateTitle > div {
+    flex: 1;
+  }
+}
+@media (max-width: 760px) {
+  #gate[data-page='hub'] .gateBody {
+    padding-top: 13px;
+  }
+  .trailEnd {
+    gap: 6px;
+  }
+  #cityPair > div {
+    min-width: 68px;
+  }
+  #cityPair > b {
+    max-width: 31%;
+  }
+  #practiceList {
+    overscroll-behavior: auto;
+  }
+  #passportEdit img {
+    flex: none;
+  }
+}

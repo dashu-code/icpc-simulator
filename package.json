@@ -1,0 +1,16 @@
+{
+  "name": "icpc-global-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ICPC 全球赛季：离线像素风程序设计竞赛模拟器",
+  "license": "MIT",
+  "repository": "github:dashu-code/icpc-simulator",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/regional/build.cjs",
+    "test": "npm run build && node --test src/score/score.test.cjs src/regional/check/hall.test.cjs src/regional/check/dispatch.test.cjs src/regional/check/journey.test.cjs src/regional/check/pack.test.cjs src/regional/club/squads.test.cjs src/regional/teammate/teammate-check.test.cjs src/regional/cjudge/mini.test.cjs src/regional/campuses/schools.test.cjs",
+    "test:gcc": "npm run build && node src/regional/check/verify.cjs",
+    "test:browser": "npm run build && node src/regional/check/lobby-play.cjs && node src/regional/check/lobby-edges.cjs && node src/regional/check/hall-play.cjs && node src/regional/check/tour-play.cjs && node src/regional/check/tour-demo.cjs && node src/regional/check/all-sites.cjs"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

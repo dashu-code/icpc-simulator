@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ICPC 全球赛季 · 我的机位</title>
+    <style>
+      /*@CSS*/
+    </style>
+  </head>
+  <body>
+    /*@LOBBY*/
+    <div id="arena" hidden>
+      <header class="bar">
+        <div class="wrap top">
+          <div class="brand">
+            <button id="backLobby" title="保存进度并返回参赛大厅" aria-label="返回参赛大厅">
+              <i data-i="left"></i><img data-pic="logo" alt="" />
+            </button>
+            <h1><b>ICPC</b> <span id="station">成都站</span></h1>
+            <button id="calendar" class="btn yellow"><i data-i="globe"></i>全球赛历</button
+            ><button id="hallSetup" class="btn" title="选择考场大小和同场队伍实力">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect width="8" height="7" x="2" y="3" rx="1" />
+                <rect width="8" height="7" x="14" y="3" rx="1" />
+                <rect width="8" height="7" x="2" y="14" rx="1" />
+                <rect width="8" height="7" x="14" y="14" rx="1" /></svg
+              >考场<span id="hallSize"></span><small id="hallMode"></small>
+            </button>
+          </div>
+          <div class="headerActions">
+            <button class="icon" id="audio" title="开启赛场音效" aria-label="开启赛场音效"></button
+            ><button id="help" class="icon" title="比赛说明与数据来源" aria-label="比赛说明与数据来源">
+              <i data-i="info"></i></button
+            ><span class="sep"></span
+            ><button class="btn" id="squad"><i data-i="people"></i><span>组队入场</span></button
+            ><button class="btn" id="reset"><i data-i="reset"></i><span>重新入场</span></button
+            ><button class="btn" id="demo"><i data-i="play"></i>看一遍演示</button>
+          </div>
+        </div>
+      </header>
+      <main class="wrap main" id="main">
+        <div class="left">
+          <section id="screen" class="panel">
+            <div id="roomSlot">
+              <div id="hall">
+                <div id="scene">
+                  <canvas
+                    id="room"
+                    width="600"
+                    height="342"
+                    aria-label="模拟赛场实景，最下排左起第二桌，中间穿黄衣服的选手是你。"
+                  ></canvas>
+                  <div id="desks"></div>
+                </div>
+                <div id="closeNames" aria-hidden="true">
+                  <span>小林</span><b id="myLabel">我</b><span>阿远</span>
+                </div>
+                <button id="runners" title="查看志愿者和气球送达记录">
+                  <img data-pic="A" alt="" /><span>气球组</span>
+                </button>
+                <button id="lens" aria-pressed="false"><i data-i="expand"></i><span>看我的座位</span></button>
+                <button id="roomback" hidden>回到赛场 <i data-i="expand"></i></button>
+                <div id="flash" hidden></div>
+              </div>
+            </div>
+            <div id="desk" hidden>
+              <article class="paper">
+                <div class="paperTitle">
+                  <b>M</b>
+                  <div>
+                    <h2>Minimum Records</h2>
+                    <p>成都站真题 · 中文题意 · 1 秒</p>
+                  </div>
+                </div>
+                <section id="scratch" hidden>
+                  <h3><span id="paperOwner">小林的草稿纸</span> <small>填色的是新纪录</small></h3>
+                  <div class="numbers">
+                    <span>[1,1]</span><span>[1,100]</span><span>[20,20]</span><span>[30,30]</span><span>次数</span>
+                  </div>
+                  <div class="numbers wrong"><b>1</b><span>1</span><b>20</b><b>30</b><strong>3</strong></div>
+                  <div class="numbers right">
+                    <b>1</b><b>100</b><span>20</span><span>30</span><strong>2</strong>
+                  </div>
+                </section>
+                <div id="reading">
+                  <p>
+                    有 <em>n</em> 个按顺序给出的整数闭区间。你要从第 <em>i</em> 个区间
+                    <code>[lᵢ, rᵢ]</code> 中选出一个整数 <em>aᵢ</em>，不能打乱顺序。
+                  </p>
+                  <p>
+                    第一项算一次纪录。之后，只有当一个数<b>严格大于</b>前面所有数时，才刷新纪录。和之前的最大值相等不算。
+                  </p>
+                  <p><b>求最少需要几次纪录。</b></p>
+                  <h3>输入与输出</h3>
+                  <p class="fine">
+                    先读测试组数 T。每组先读 n，再读 n 行，每行两个整数 lᵢ、rᵢ。每组输出一行最小纪录数。
+                  </p>
+                  <div class="limits">1 ≤ T ≤ 10⁴　1 ≤ n ≤ 10⁶　Σn ≤ 10⁶<br />−10⁹ ≤ lᵢ ≤ rᵢ ≤ 10⁹</div>
+                  <h3>原题样例 <button id="copySample" class="textbtn">复制输入</button></h3>
+                  <div class="sample">
+                    <div>
+                      <b>输入</b>
+                      <pre id="sampleIn"></pre>
+                    </div>
+                    <div>
+                      <b>输出</b>
+                      <pre>
+2
+4</pre
+                      >
+                    </div>
+                  </div>
+                  <div class="fine">首组可以选 1、100、20、30，只有前两项刷新纪录。</div>
+                </div>
+              </article>
+              <section class="terminal">
+                <div class="tabbar">
+                  <strong><span class="cicon">C</span> main.c</strong
+                  ><button id="export" title="保存包含输入输出的完整 C 文件">
+                    <i data-i="download"></i>导出 C
+                  </button>
+                </div>
+                <div class="explain">已读入第一个区间，下面的代码将对剩余每个区间执行一次。你只需填写循环体。</div>
+                <div class="codeFrame">
+                  <pre class="fixed"><span>int</span> cur = r, best = r, ans = <b>1</b>;
+<span>for</span> (int i = 1; i &lt; n; ++i) {
+    scanf(<b>"%d%d"</b>, &amp;l, &amp;r);</pre>
+                  <div class="editor">
+                    <textarea
+                      aria-label="C 循环体"
+                      id="code"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      maxlength="2000"
+                      placeholder="// 在这里写 C 循环体…"
+                    ></textarea>
+                  </div>
+                  <pre class="fixed">
+}
+printf(<b>"%d\n"</b>, ans);</pre
+                  >
+                </div>
+                <div id="console" role="status"></div>
+                <div class="commands">
+                  <button id="syntax" title="查看可用变量与语法"><i data-i="help"></i>语法</button
+                  ><button id="mateInspect">队友验算</button><button id="sampleBtn">运行样例</button
+                  ><button id="submit"><i data-i="send"></i>提交 M</button>
+                </div>
+              </section>
+            </div>
+            <div class="transport">
+              <button id="toggle" title="暂停计时"></button
+              ><button id="next" title="快进到下一次提交"><i data-i="next"></i></button>
+              <div class="time"><strong id="elapsed">00:00:00</strong><span> / 05:00:00</span></div>
+              <div class="track" title="比赛进度 · 04:00 封榜"><div id="progress"></div></div>
+              <select id="rate" aria-label="比赛倍速">
+                <option value="1">1×</option>
+                <option value="3">3×</option>
+                <option value="10">10×</option>
+                <option value="30">30×</option>
+                <option value="60">60×</option>
+                <option value="300">300×</option>
+              </select>
+            </div>
+          </section>
+          <section id="talk" class="panel">
+            <div class="portrait"><img id="face" alt="" /></div>
+            <div id="words">
+              <h3 id="speaker"></h3>
+              <p id="speech" aria-live="polite"></p>
+            </div>
+            <div class="replies">
+              <button id="problems" class="btn"><i data-i="page"></i>全部赛题</button
+              ><button id="discuss" class="btn"><i data-i="chat"></i>讨论</button
+              ><button id="action" class="btn yellow">接过键盘<i data-i="arrow"></i></button>
+            </div>
+          </section>
+        </div>
+        <aside>
+          <section class="panel badge" id="badge">
+            <div class="passHead">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <b>参赛证</b><span>CHENGDU · 2026</span>
+            </div>
+            <div id="identity">
+              <button id="avatar" title="修改昵称"><img id="headshot" alt="我的头像" /></button>
+              <div>
+                <button id="nickname" title="修改昵称"><strong id="nick">我</strong> <i data-i="pen"></i></button>
+                <p id="chair"></p>
+                <small id="badgeSchool"></small>
+              </div>
+              <div class="ticket">
+                <div></div>
+                <span>CD−010</span>
+              </div>
+            </div>
+            <button id="lineup" title="调整队伍配置"></button>
+            <div id="smallroom" hidden></div>
+            <div id="myStats">
+              <div><span id="solveGoal">过题</span><strong id="solved">0</strong></div>
+              <div><span>罚时 / 分</span><strong id="penalty">0</strong></div>
+              <div><span>模拟排名</span><strong id="rank">—</strong></div>
+            </div>
+          </section>
+          <section class="panel news">
+            <div class="panelHead">
+              <h2><img data-pic="feed" alt="" />赛场动态</h2>
+              <button id="feedScope" title="切换全场或本教室动态" aria-pressed="false">全场</button
+              ><button id="leaders" class="textbtn">全场榜单<i data-i="right"></i></button>
+            </div>
+            <button id="myProblem">
+              <img id="currentOrb" alt="" />
+              <div><b id="currentTitle"></b><small id="progressM"></small></div>
+              <i data-i="right"></i>
+            </button>
+            <div id="feed"></div>
+            <button id="history">全部提交记录<i data-i="right"></i></button>
+          </section>
+        </aside>
+      </main>
+      <footer class="wrap footer">
+        <span id="phase">●　成都站公开提交回放</span><span id="walltime"></span
+        ><button id="returnLobby">返回大厅</button><button id="original">赛题与数据来源</button>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modalHeading"></dialog>
+    <div id="notice" hidden role="status"></div>
+    <script>
+      /*@META*/
+    </script>
+    <script>
+      /*@SCORE*/
+    </script>
+    <script>
+      /*@ART*/
+    </script>
+    <script>
+      /*@MINI*/
+    </script>
+    <script>
+      /*@JUDGE*/
+    </script>
+    <script>
+      /*@DISPATCH*/
+    </script>
+    <script>
+      /*@CHECK*/
+    </script>
+    <script>
+      /*@APP*/
+    </script>
+  </body>
+</html>

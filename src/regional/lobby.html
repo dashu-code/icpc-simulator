@@ -1,0 +1,190 @@
+<div id="gate" data-page="id">
+  <header class="gatebar">
+    <div class="gatewrap">
+      <div class="gateBrand">
+        <img data-pic="logo" alt="" /><span><b>ICPC</b> 全球赛季</span>
+      </div>
+      <div id="welcomeMark"><i></i> 赛前报到</div>
+      <button id="passportEdit" hidden title="修改学校、城市和昵称">
+        <img id="idFace" alt="" /><span><b id="idName"></b><small id="idSchool"></small></span><i data-i="pen"></i>
+      </button>
+    </div>
+  </header>
+  <main class="gatewrap gateBody">
+    <section id="registration" class="gateCard">
+      <div class="campusPrint">
+        <canvas
+          id="firstArt"
+          width="480"
+          height="360"
+          aria-label="阳光下的校园，三位背着书包的选手在校门口集合"
+        ></canvas>
+        <div class="welcomeLine">
+          <img data-pic="trophy" alt="" />
+          <div><b>从校门口，到世界赛场</b><span>组建你的队伍，沿赛季路线晋级，或任选一场比赛练习。</span></div>
+        </div>
+      </div>
+      <form id="registrationForm" autocomplete="off">
+        <div class="gateTitle">
+          <h1 id="registerTitle">领取参赛证</h1>
+          <span class="passDots"><i></i><i></i><i></i></span>
+        </div>
+        <p id="registerIntro">校区所在的城市，就是你去比赛的出发地。</p>
+        <div class="enrollFields">
+          <div class="campusField">
+            <label for="schoolName">我的学校</label
+            ><input
+              type="text"
+              id="schoolName"
+              role="combobox"
+              aria-controls="schoolChoices"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              maxlength="44"
+              placeholder="输入校名或简称，也可以自填"
+              autocomplete="off"
+              required
+            />
+            <div id="schoolChoices" role="listbox" hidden></div>
+          </div>
+          <div class="namePair">
+            <div>
+              <label for="baseCity">校区所在城市</label
+              ><input
+                id="baseCity"
+                type="text"
+                placeholder="如：北京"
+                maxlength="22"
+                list="cityOptions"
+                required
+              /><datalist id="cityOptions"></datalist>
+            </div>
+            <div>
+              <label for="playerName">我的昵称</label
+              ><input id="playerName" type="text" maxlength="8" placeholder="最多 8 个字" required />
+            </div>
+          </div>
+        </div>
+        <div class="idButtons">
+          <button class="btn" id="cancelPassport" type="button" hidden>取消</button
+          ><button id="register" class="btn yellow" type="submit">
+            <span>进入参赛大厅</span><i data-i="arrow"></i>
+          </button>
+        </div>
+        <p class="gateFootnote" id="passportNote">资料只保存在本机。报到不会启动比赛计时。</p>
+      </form>
+    </section>
+    <section id="lobby" hidden>
+      <div class="lobbyTop">
+        <nav id="journeyModes" aria-label="参赛方式">
+          <button data-path="career"><i data-i="path"></i>赛季征程</button
+          ><button data-path="practice"><i data-i="globe"></i>自由练习</button>
+        </nav>
+        <div id="campusHome"><i data-i="pin"></i><span></span></div>
+      </div>
+      <div class="hubGrid">
+        <section class="gateCard" id="routeCard">
+          <div id="careerCard">
+            <div class="gateTitle">
+              <h2>我的晋级路线</h2>
+              <span id="stageCount"></span>
+            </div>
+            <p class="gateNote">中国赛区模拟路线 · 达到过题目标并交卷后晋级</p>
+            <div id="racePath"></div>
+            <div class="trailEnd">
+              <button id="pathDetail"><i data-i="info"></i>晋级说明与成绩</button><span id="earned"></span>
+            </div>
+          </div>
+          <div id="practiceCard" hidden>
+            <div class="gateTitle">
+              <h2>选择比赛</h2>
+              <button id="browseAll">全球赛历 <i data-i="right"></i></button>
+            </div>
+            <input
+              type="search"
+              id="quickFind"
+              placeholder="搜索站点、赛区、题名…"
+              aria-label="搜索比赛"
+              autocomplete="off"
+            />
+            <div id="quickTabs">
+              <button data-filter="picks">精选</button><button data-filter="old">我的存档</button
+              ><button data-filter="any">全部</button>
+            </div>
+            <div id="practiceList"></div>
+            <p class="gateNote">练习独立存档，不会改变赛季晋级进度。</p>
+          </div>
+        </section>
+        <section class="gateCard" id="checkin">
+          <div id="ticketTop">
+            <div class="gateTitle">
+              <div>
+                <h2 id="matchName"></h2>
+                <span id="formatPill"></span>
+              </div>
+              <select id="roundOptions" aria-label="本站比赛选择"></select>
+            </div>
+            <p id="raceMeta"></p>
+          </div>
+          <div id="routeArt">
+            <canvas id="ridePreview" width="480" height="208" aria-label="前往赛场的交通预览"></canvas>
+            <div id="tripTag"></div>
+          </div>
+          <div id="ticketDetails">
+            <div class="routeLine">
+              <div><strong id="routeTitle"></strong><small id="routeDesc"></small></div>
+              <div id="vehicles"></div>
+            </div>
+            <div class="beforeMatch">
+              <button class="entryEdit" id="beforeTeam">
+                <span id="lobbyFaces"></span><span><b>队伍与座位</b><small id="squadDetail"></small></span
+                ><i data-i="right"></i></button
+              ><button class="entryEdit" id="beforeHall">
+                <i data-i="grid"></i><span><b>考场设置</b><small id="hallDetail"></small></span
+                ><i data-i="right"></i>
+              </button>
+            </div>
+            <div id="entryLine">
+              <div id="entrySetup">
+                <label for="beginFrom" id="beginNote">开赛方式</label
+                ><select id="beginFrom"></select
+                ><button id="tryStage" class="textbtn" hidden>去自由练习 →</button>
+              </div>
+              <button class="btn yellow" id="depart"><span>出发去赛场</span><i data-i="arrow"></i></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="lobbyHelp"><span id="lobbyTip"></span><span>确认入场前，赛钟不会启动。</span></div>
+    </section>
+    <section id="travelPage" class="gateCard" hidden>
+      <div id="tripHead">
+        <button id="cancelTrip"><i data-i="left"></i>返回准备</button><span id="tripName"></span
+        ><span class="passDots"><i></i><i></i><i></i></span>
+      </div>
+      <div id="rideScene">
+        <canvas width="480" height="213" id="ride" aria-label="前往赛场的像素行程"></canvas
+        ><span id="travelBadge"></span>
+      </div>
+      <div id="journeyTicket">
+        <div id="cityPair">
+          <b id="fromName"></b>
+          <div>
+            <span id="rideType"></span>
+            <div class="dotted"><span id="dotProgress"></span><span id="movingPin"></span></div>
+          </div>
+          <b id="toName"></b>
+        </div>
+        <div id="legLabels"></div>
+        <div id="tripBottom">
+          <div>
+            <h3 id="legStatus" aria-live="polite"></h3>
+            <p id="seatInfo"></p>
+          </div>
+          <button class="btn" id="skipTravel">跳过行程<i data-i="next"></i></button
+          ><button id="enterMatch" class="btn yellow" hidden><span>正式入场</span><i data-i="arrow"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,635 @@
+/* Match pass, crew, seats */
+#identity {
+  padding-block: clamp(9px, 1.35vh, 16px);
+}
+#avatar {
+  height: clamp(48px, 7.1vh, 76px);
+}
+#myStats {
+  padding-block: clamp(8px, 1.1vh, 13px);
+}
+#lineup {
+  padding: 6px 5.5%;
+  gap: 10px;
+  min-height: 38px;
+  border-bottom: 1px solid #ede6d9;
+  justify-content: flex-start;
+  background: #fff9e9;
+  font-size: var(--sm);
+}
+#lineup:hover {
+  background: #fff1bd;
+}
+#lineup small {
+  color: var(--muted);
+  font-size: inherit;
+  margin-left: auto;
+}
+#lineup svg {
+  width: 15px;
+  height: 15px;
+}
+#lineup b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stackFaces,
+.staffList > div,
+.lastTie,
+.toolsRow,
+.helpers,
+.mateHeader,
+.buildLine,
+.segments,
+#mateIntro,
+.independent {
+  display: flex;
+  align-items: center;
+}
+.actor0 {
+  --bg: #ffdfc4;
+  --ac: #cf5a53;
+}
+.actor1 {
+  --bg: #ffe68a;
+  --ac: #c48924;
+}
+.actor2 {
+  --bg: #cee6ff;
+  --ac: #4f78c8;
+}
+.pf,
+.staffList img:first-child {
+  width: 38px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--bg);
+  flex: none;
+}
+.stackFaces .pf {
+  width: 23px;
+  border-radius: 5px;
+}
+.stackFaces img + img {
+  margin-left: -4px;
+}
+.coding #lineup,
+#smallroom #runners,
+.watching #runners,
+#scene.close ~ #runners {
+  display: none;
+}
+#runners {
+  position: absolute;
+  left: 1.6%;
+  top: 3.4%;
+  background: #252e40e3;
+  border-radius: 7px;
+  padding: 5px 10px;
+  color: #fff9ec;
+  font-size: var(--sm);
+  height: calc(var(--sm) * 1.5 + 12px);
+}
+#runners img {
+  width: 14px;
+  height: auto;
+}
+#runners.busy {
+  background: #145a4fec;
+}
+.staffList > div {
+  padding: 8px 0;
+  gap: 12px;
+  border-bottom: 1px solid #e8e3d9;
+}
+.staffList > div span {
+  color: var(--muted);
+  margin-left: auto;
+}
+.staffList img:first-child {
+  background: #cbeae3;
+}
+.staffList img:not(:first-child),
+.lastTie img {
+  width: 16px;
+}
+.lastTie {
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e8e3d9;
+}
+.lastTie time {
+  margin-left: auto;
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+.inside .staffList + p {
+  margin: 12px 0;
+}
+.staffList ~ h3 {
+  margin-top: 12px;
+}
+.emptyName {
+  visibility: hidden;
+}
+.tag > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag small {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 48%;
+}
+.who small {
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.commands {
+  padding-inline: 3.5%;
+  gap: 7px;
+}
+.commands button {
+  padding-inline: 10px;
+}
+#undoDraft {
+  color: #ffd968;
+  margin-left: 8px;
+  text-decoration: underline;
+}
+.inside .toolsRow,
+.segments {
+  border-radius: 9px;
+  background: #f0efe9;
+  padding: 3px;
+  gap: 3px;
+  min-width: 0;
+}
+.segments button,
+.toolsRow button {
+  flex: 1;
+  padding: 5px 11px;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.segments button:hover,
+.toolsRow button:hover {
+  background: #fff9d9;
+}
+.segments [aria-pressed='true'],
+.toolsRow [aria-pressed='true'] {
+  background: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: 0 1px var(--ink);
+}
+.helpers {
+  gap: 9px;
+  margin: 12px 0;
+}
+.helpers button {
+  border: 1.5px solid #deded6;
+  border-radius: 9px;
+  padding: 7px 11px;
+  background: #f9f7ef;
+  text-align: left;
+  gap: 10px;
+  justify-content: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+.helpers button[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: #fff2be;
+}
+.helpers button span,
+.helpers button b,
+.helpers button small {
+  display: block;
+  line-height: 1.52;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.helpers button small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.spoken {
+  font-size: 15px;
+  line-height: 1.85;
+}
+#advice .note {
+  margin-top: 11px;
+}
+.checkResult {
+  background: #fbe3da;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin: 10px 0;
+}
+.checkResult.good {
+  color: #136149;
+  background: #dcf6e7;
+}
+.squadModal .inside {
+  padding: 14px 20px 16px;
+}
+.buildLine {
+  gap: 16px;
+  justify-content: space-between;
+}
+.buildLine label {
+  font-weight: 700;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+.buildLine label input,
+.mateHeader input {
+  width: 100%;
+  padding-block: 5px;
+}
+#squadSize {
+  flex: none;
+}
+.setupGrid,
+#mateCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.setupGrid {
+  margin-top: 13px;
+}
+.setupGrid h3,
+.squadModal #mateIntro h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.setupGrid h3 small,
+.squadModal #mateIntro small {
+  font-weight: 500;
+  font-size: 12px;
+}
+#roomMap {
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  overflow: hidden;
+}
+#mapCanvas {
+  width: 100%;
+  display: block;
+}
+#deskOrder {
+  position: absolute;
+  inset: 0;
+}
+#deskOrder button {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  transform: translate(-50%, -50%);
+  border-radius: 9px;
+  background: #17223a2e;
+  border: 2px solid transparent;
+}
+#deskOrder span {
+  display: block;
+  font: 800 15px/24px var(--mono);
+  background: #17223ada;
+  color: white;
+  border-radius: 6px;
+  padding: 0 7px;
+}
+#deskOrder button:hover,
+#deskOrder button[aria-pressed='true'] {
+  background: #ffda5144;
+  border-color: #fcef90;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+#deskOrder button[aria-pressed='true'] span {
+  background: var(--yellow);
+  color: var(--ink);
+  outline: 2px solid var(--ink);
+}
+#seatPicker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#seatPicker button {
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  background: #f5f5ed;
+  border: 2px solid #e4e3d9;
+  padding: 9px 4px 5px;
+  border-radius: 10px;
+}
+#seatPicker button[aria-pressed='true'] {
+  background: #fff3c3;
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#seatPicker button:hover {
+  border-color: #9b824b;
+}
+.memberName {
+  font-size: 14px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.seatFace,
+.seatFace .pf {
+  height: 46px;
+  width: 46px;
+}
+.spare {
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #bcc0bd;
+  border-radius: 9px;
+  color: #8a939c;
+}
+#seatPicker small {
+  font-weight: 500;
+  font-size: 12px;
+}
+#roleCaption {
+  margin-top: 12px;
+}
+#dutyEffect,
+.effect {
+  font-size: 12px;
+  color: #626c7e;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+#mateIntro {
+  margin: 12px 0 2px;
+  justify-content: space-between;
+}
+.matePanel,
+.independent {
+  background: #f7f6ef;
+  border-radius: 10px;
+  border: 1px solid #e4e2d9;
+  padding: 11px 14px;
+  min-width: 0;
+}
+.mateHeader {
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.mateHeader input {
+  min-width: 0;
+  flex: 1;
+  font-weight: 700;
+}
+.mateHeader select {
+  width: 115px;
+  font-size: 14px;
+}
+.mateHeader .pf {
+  width: 36px;
+}
+.inside .statRow {
+  margin: 2px 0;
+  font-size: 13px;
+}
+.statRow span {
+  min-width: 58px;
+}
+.inside input[type='range'] {
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--ac);
+  height: 18px;
+  flex: 1;
+}
+.statRow output {
+  font-weight: 800;
+  width: 20px;
+  text-align: right;
+  color: var(--ac);
+  font-size: 15px;
+}
+.effect {
+  margin-top: 5px;
+}
+#mateCards.party1,
+#mateCards.party2 {
+  grid-template-columns: 1fr;
+}
+.independent {
+  gap: 16px;
+  margin-top: 16px;
+}
+#friendChoice {
+  margin-bottom: 8px;
+}
+#friendChoice button {
+  font-size: 13px;
+  padding-block: 2px;
+}
+.buttons #keepRun,
+.buttons .soft {
+  align-self: center;
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.squadModal .modalTitle {
+  padding-block: 7px;
+}
+.squadModal .buttons {
+  padding-block: 10px 14px;
+}
+dialog.squadModal {
+  max-height: 96dvh;
+  width: min(870px, calc(100vw - 20px));
+}
+@media (max-height: 800px) and (min-width: 741px) {
+  .squadModal .inside {
+    padding-block: 10px;
+  }
+  .squadModal .setupGrid {
+    margin-top: 6px;
+    grid-template-columns: 0.91fr 1.09fr;
+  }
+  #mateIntro {
+    margin-top: 6px;
+  }
+  .squadModal #seatPicker button {
+    padding-block: 6px 2px;
+  }
+  .squadModal #seatPicker .pf,
+  .squadModal .seatFace {
+    height: 38px;
+    width: 38px;
+  }
+  .squadModal #roleCaption {
+    margin-top: 4px;
+  }
+  .squadModal #dutyEffect {
+    margin-top: 4px;
+  }
+  .squadModal .statRow {
+    line-height: 1.35;
+  }
+  .matePanel {
+    padding-block: 8px;
+  }
+  .squadModal .effect {
+    margin-top: 3px;
+  }
+  .squadModal .inside h3 {
+    margin-bottom: 3px;
+  }
+  .squadModal .segments button {
+    padding-block: 3px;
+  }
+}
+@media (max-width: 1150px) {
+  .commands {
+    padding-inline: 2.4%;
+    gap: 5px;
+  }
+  .commands button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .commands button svg {
+    width: 14px;
+  }
+  .commands #syntax {
+    padding-inline: 2px;
+  }
+  .commands #submit svg {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  #runners {
+    font-size: 10px;
+    height: 23px;
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  #runners img {
+    width: 10px;
+  }
+  .setupGrid,
+  #mateCards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .buildLine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #squadSize {
+    grid-column: 1/-1;
+  }
+  .squadModal .inside {
+    padding: 10px 12px;
+  }
+  .squadModal .buildLine label {
+    display: block;
+    font-size: 12px;
+  }
+  .buildLine label input {
+    display: block;
+    margin-top: 3px;
+    padding-block: 4px;
+  }
+  .squadModal .segments button,
+  .helpers button,
+  .toolsRow button {
+    font-size: 13px;
+    padding: 5px 6px;
+  }
+  .squadModal #seatPicker button {
+    padding-block: 5px;
+  }
+  .squadModal #seatPicker .pf,
+  .squadModal .seatFace {
+    height: 34px;
+    width: 34px;
+  }
+  .squadModal #roleCaption {
+    margin-top: 9px;
+  }
+  #mateIntro h3 small,
+  #keepRun,
+  .soft {
+    display: none;
+  }
+  .helpers {
+    gap: 6px;
+  }
+  .helpers button {
+    gap: 5px;
+  }
+  .helpers .pf {
+    width: 30px;
+  }
+  #friendChoice button {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .memberName {
+    font-size: 12px;
+  }
+  .statRow {
+    line-height: 1.45;
+  }
+  .squadModal .buttons {
+    padding-block: 9px 12px;
+  }
+  .commands {
+    padding-inline: 3%;
+  }
+  .commands button {
+    padding-inline: 8px;
+  }
+  #lineup {
+    padding-block: 5px;
+  }
+  .helpers button small {
+    font-size: 11px;
+  }
+  #closeNames .emptyName {
+    visibility: hidden;
+  }
+  .lastTie {
+    gap: 8px;
+  }
+}
+@media (max-width: 390px) {
+  .commands button {
+    padding-inline: 5px;
+  }
+  #syntax svg {
+    display: none;
+  }
+  .squadModal .segments button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+}
